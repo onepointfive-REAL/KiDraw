@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KiDraw</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div id="topbar" class="clear">
+  <div class="cell c-tools"><button id="tabTools" class="top">Tools ▼</button></div>
+  <div class="cell c-slots"><button id="tabSlots" class="top">Slots ▼</button></div>
+  <div class="cell c-undo"><button id="topUndo" class="top">Undo</button></div>
+  <div class="cell c-redo"><button id="topRedo" class="top">Redo</button></div>
+  <div class="cell c-status"><div id="status">Ready</div></div>
+</div>
+
+<div id="menu" class="closed">
+
+  <!-- TOOLS PANEL -->
+  <div id="panelTools" class="panel">
+    <div class="sectionTitle">Tool</div>
+    <div class="row clear">
+      <div class="cell w25"><button class="tool on" data-tool="pen">Pen</button></div>
+      <div class="cell w25"><button class="tool" data-tool="eraser">Eraser</button></div>
+      <div class="cell w25"><button class="tool" data-tool="line">Line</button></div>
+      <div class="cell w25"><button class="tool" data-tool="rect">Rect</button></div>
+    </div>
+    <div class="row clear">
+      <div class="cell w25"><button class="tool" data-tool="oval">Oval</button></div>
+      <div class="cell w25"><button class="tool" data-tool="triangle">Triangle</button></div>
+      <div class="cell w25"><button class="tool" data-tool="fill">Fill</button></div>
+      <div class="cell w25"><button id="fillToggle" disabled>Outline</button></div>
+    </div>
+
+    <div class="sectionTitle">Color</div>
+    <div class="row clear">
+      <div class="cell w20"><button class="swatch selected" data-color="#000000" style="background:#000000" aria-label="Black"><span class="mark"></span></button></div>
+      <div class="cell w20"><button class="swatch" data-color="#404040" style="background:#404040" aria-label="Dark gray"><span class="mark"></span></button></div>
+      <div class="cell w20"><button class="swatch" data-color="#808080" style="background:#808080" aria-label="Gray"><span class="mark"></span></button></div>
+      <div class="cell w20"><button class="swatch" data-color="#c0c0c0" style="background:#c0c0c0" aria-label="Light gray"><span class="mark"></span></button></div>
+      <div class="cell w20"><button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="White"><span class="mark"></span></button></div>
+    </div>
+
+    <div class="sectionTitle">Brush size</div>
+    <div class="row clear">
+      <div class="cell w20"><button id="smaller" class="big">−</button></div>
+      <div class="cell w60">
+        <div id="preview"><div id="sizeLabel">8 px</div><div id="dot"></div></div>
+      </div>
+      <div class="cell w20"><button id="bigger" class="big">+</button></div>
+    </div>
+    <div class="row clear">
+      <div class="cell w25"><button class="preset" data-size="4"><span class="pdot" style="width:4px;height:4px"></span></button></div>
+      <div class="cell w25"><button class="preset" data-size="10"><span class="pdot" style="width:10px;height:10px"></span></button></div>
+      <div class="cell w25"><button class="preset" data-size="24"><span class="pdot" style="width:24px;height:24px"></span></button></div>
+      <div class="cell w25"><button class="preset" data-size="48"><span class="pdot" style="width:48px;height:48px"></span></button></div>
+    </div>
+
+    <div class="sectionTitle">Canvas</div>
+    <div class="row clear">
+      <div class="cell w50"><button id="clear">Clear canvas</button></div>
+      <div class="cell w50"><button id="closeMenu">Close menu ▲</button></div>
+    </div>
+  </div>
+
+  <!-- SLOTS PANEL -->
+  <div id="panelSlots" class="panel hidden">
+    <div class="sectionTitle">Save slots <span id="storageInfo"></span></div>
+    <div id="slotGrid" class="clear"></div>
+  </div>
+
+</div>
+
+<canvas id="paper"></canvas>
+<canvas id="overlay"></canvas>
+<script type="text/javascript" src="app.js"></script>
+</body>
+</html>

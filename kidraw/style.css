@@ -1,0 +1,283 @@
+/* Kindle Draw - e-ink friendly: high contrast, no animations, no flexbox
+   (floats + percentages work on every Mesquite WebKit build). */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: #000000;
+  font-family: sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.clear:after { content: ""; display: table; clear: both; }
+.hidden { display: none !important; }
+
+/* ---------- Grid cells ---------- */
+.cell {
+  float: left;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 3px 4px;
+}
+.w20 { width: 20%; }
+.w25 { width: 25%; }
+.w33 { width: 33.3333%; }
+.w50 { width: 50%; }
+.w60 { width: 60%; }
+
+/* ---------- Buttons ---------- */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 76px;
+  margin: 0;
+  padding: 0 4px;
+  border: 3px solid #000;
+  border-radius: 10px;
+  background: #f4f4f4;
+  color: #000;
+  font-family: sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+}
+button.on,
+button.armed {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+button[disabled] {
+  color: #999;
+  border-color: #999;
+  border-style: dashed;
+  background: #f4f4f4;
+}
+button.big { font-size: 40px; }
+
+/* ---------- Top bar ---------- */
+#topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 94px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 9px 6px 0;
+  background: #e5e5e5;
+  border-bottom: 3px solid #000;
+  z-index: 4;
+}
+#topbar button.top { height: 72px; font-size: 26px; }
+.c-tools  { width: 21%; }
+.c-slots  { width: 19%; }
+.c-undo   { width: 17%; }
+.c-redo   { width: 17%; }
+.c-status { width: 26%; }
+#status {
+  height: 72px;
+  line-height: 72px;
+  padding-left: 8px;
+  font-size: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Menu ---------- */
+#menu {
+  position: absolute;
+  top: 94px;
+  left: 0;
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: #eeeeee;
+  border-bottom: 4px solid #000;
+  z-index: 3;
+}
+#menu.closed { display: none; }
+.panel {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 4px 12px 14px;
+}
+.sectionTitle {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 12px 4px 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #888;
+}
+.row { width: 100%; }
+
+/* Tool grid */
+.tool { font-size: 24px; }
+
+/* Color swatches */
+.swatch { height: 84px; }
+.swatch .mark {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -14px 0 0 -14px;
+  background: #fff;
+  border: 3px solid #000;
+}
+.swatch.selected { border-width: 8px; }
+.swatch.selected .mark { display: block; }
+
+/* Brush preview */
+#preview {
+  position: relative;
+  height: 76px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 3px solid #000;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+#sizeLabel {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  line-height: 70px;
+  font-size: 22px;
+  font-weight: bold;
+}
+#dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #000;
+}
+.pdot {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: #000;
+}
+button.on .pdot { background: #fff; }
+
+/* ---------- Slots ---------- */
+#slotGrid { margin: 0 -4px; }
+.slot {
+  float: left;
+  width: 33.3333%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 4px;
+}
+.slotCard {
+  border: 3px solid #000;
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px;
+}
+.thumb {
+  position: relative;
+  height: 200px;
+  border: 2px solid #888;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: center center;
+  -webkit-background-size: contain;
+  background-size: contain;
+}
+.emptyText {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  margin-top: -14px;
+  text-align: center;
+  font-size: 22px;
+  color: #777;
+}
+.slotName {
+  margin-top: 6px;
+  font-size: 23px;
+  font-weight: bold;
+}
+.slotDate {
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: #333;
+}
+.slotBtns { margin: 0 -3px; }
+.slotBtns .cell { padding: 0 3px; }
+.slotBtns button {
+  height: 58px;
+  font-size: 19px;
+  padding: 0;
+}
+
+@media (max-width: 800px) {
+  .slotBtns button { font-size: 14px; height: 50px; }
+  .slotName { font-size: 18px; }
+  .slotDate { font-size: 14px; }
+  #topbar button.top { font-size: 17px; }
+  #status { font-size: 16px; }
+  .sectionTitle { font-size: 17px; }
+  button { font-size: 19px; }
+}
+
+#storageInfo {
+  font-size: 15px;
+  font-weight: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #333;
+}
+
+/* ---------- Canvas ---------- */
+#paper {
+  position: absolute;
+  left: 0;
+  top: 94px;
+  width: 100%;
+  background: #fff;
+  z-index: 1;
+  -ms-touch-action: none;
+  touch-action: none;
+}
+
+/* Transparent layer above the canvas: live shape preview + receives all touches */
+#overlay {
+  position: absolute;
+  left: 0;
+  top: 94px;
+  width: 100%;
+  background: transparent;
+  z-index: 2;
+  -ms-touch-action: none;
+  touch-action: none;
+}

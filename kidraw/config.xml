@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:kindle="http://kindle.amazon.com/ns/widget-extensions"
+    id="com.lab126.helpapp" version="1.5" viewmodes="application">
+
+    <name xml:lang="en">KiDraw</name>
+    <content src="index.html" />
+
+    <kindle:messaging>
+        <kindle:app name="com.lab126.chromebar" value="yes" />
+    </kindle:messaging>
+
+    <feature name="http://kindle.amazon.com/apis" required="true">
+        <param name="messaging" value="yes" />
+    </feature>
+
+    <kindle:settings>
+        <kindle:setting name="saveContext" value="no"/>
+    </kindle:settings>
+</widget>
