@@ -1,2 +1,2 @@
 # KiDraw
-eaeae
+Drawing WAF for kindle. Beta so expect problems
